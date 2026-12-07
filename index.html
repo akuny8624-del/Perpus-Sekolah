@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perpus Sekolah — perpustakaan-sekolah.sch.id</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Merriweather (untuk E-Book Reader) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome untuk Ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Chart.js untuk Grafik Peminjaman Dashboard Admin -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          },
+          colors: {
+            brand: {
+              900: '#1e3a8a',
+              800: '#1e40af',
+              700: '#1d4ed8',
+              600: '#2563eb',
+              50: '#eff6ff',
+            },
+            accent: {
+              500: '#f59e0b',
+              600: '#d97706',
+              100: '#fef3c7',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .ebook-content-serif {
+      font-family: 'Merriweather', serif;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- =====================================================================
+       1. HALAMAN LOGIN & PORTAL DEMO CEPAT
+  ====================================================================== -->
+  <div id="view-login" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-brand-900 via-brand-800 to-slate-900 p-4">
+    <div class="max-w-4xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 animate-fade-in">
+      
+      <!-- Kolom Kiri: Branding & Informasi Perpustakaan -->
+      <div class="lg:col-span-5 bg-brand-900 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-accent-500/20 blur-xl"></div>
+        <div class="absolute -left-12 -bottom-12 w-48 h-48 rounded-full bg-brand-600/30 blur-xl"></div>
+
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-sm px-3.5 py-2 rounded-2xl border border-white/15 mb-6">
+            <div class="w-9 h-9 rounded-xl bg-accent-500 text-brand-900 flex items-center justify-center font-extrabold text-lg shadow">
+              <i class="fa-solid fa-book-open-reader"></i>
+            </div>
+            <div>
+              <span class="font-bold tracking-tight text-sm block leading-none">Perpus Sekolah</span>
+              <span class="text-[11px] text-blue-200">perpustakaan-sekolah.sch.id</span>
+            </div>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-4">
+            Layanan Literasi & Perpustakaan Digital 24 Jam
+          </h1>
+          <p class="text-blue-100 text-sm leading-relaxed mb-6">
+            Baca koleksi e-book langsung di browser kapan saja atau ajukan peminjaman buku fisik perpustakaan sekolah secara terintegrasi.
+          </p>
+
+          <ul class="space-y-3 text-sm text-blue-100">
+            <li class="flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-accent-500/20 text-accent-500 flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+              Baca E-Book langsung dengan navigasi halaman
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-accent-500/20 text-accent-500 flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+              Pengajuan & pemantauan stok buku fisik real-time
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-accent-500/20 text-accent-500 flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+              Riwayat peminjaman & validasi petugas terpusat
+            </li>
+          </ul>
+        </div>
+
+        <div class="relative z-10 pt-8 mt-8 border-t border-white/15 text-xs text-blue-200 flex items-center justify-between">
+          <span>Sistem Informasi Perpustakaan</span>
+          <span class="text-accent-500 font-semibold">v2.0 Digital</span>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Form Login & Tombol Demo Cepat -->
+      <div class="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-center">
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-slate-900">Masuk ke Akun Anda</h2>
+          <p class="text-sm text-slate-500 mt-1">Gunakan akun Siswa (NIS) atau akun Petugas Perpustakaan.</p>
+        </div>
+
+        <!-- Tab Pilih Peran pada Form -->
+        <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-2xl mb-6">
+          <button type="button" id="login-tab-siswa" onclick="setLoginRoleTab('siswa')" class="py-2.5 px-4 rounded-xl text-sm font-semibold transition-all bg-white text-brand-900 shadow-sm">
+            <i class="fa-solid fa-user-graduate mr-1.5 text-brand-600"></i> Siswa
+          </button>
+          <button type="button" id="login-tab-admin" onclick="setLoginRoleTab('admin')" class="py-2.5 px-4 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+            <i class="fa-solid fa-user-shield mr-1.5 text-accent-600"></i> Petugas (Admin)
+          </button>
+        </div>
+
+        <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+          <div>
+            <label id="login-id-label" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">NIS / Username Siswa</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                <i class="fa-solid fa-id-card"></i>
+              </span>
+              <input type="text" id="login-username" required value="3126510008" placeholder="Masukkan NIS atau Username"
+                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none text-sm transition" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Kata Sandi</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                <i class="fa-solid fa-lock"></i>
+              </span>
+              <input type="password" id="login-password" required value="siswa123" placeholder="Masukkan kata sandi"
+                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none text-sm transition" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-4 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl shadow-lg shadow-brand-600/25 transition flex items-center justify-center gap-2">
+            <span>Masuk Sekarang</span>
+            <i class="fa-solid fa-arrow-right text-sm"></i>
+          </button>
+        </form>
+
+        <!-- Akses Demo Cepat -->
+        <div class="mt-7 pt-6 border-t border-slate-100">
+          <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider text-center mb-3">Akses Cepat Simulasi & Presentasi</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onclick="quickLogin('siswa')" class="py-2.5 px-4 rounded-xl border-2 border-brand-100 bg-brand-50/70 hover:bg-brand-100 text-brand-900 text-xs font-bold transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-bolt text-brand-600"></i>
+              Masuk Cepat sebagai Siswa
+            </button>
+            <button type="button" onclick="quickLogin('admin')" class="py-2.5 px-4 rounded-xl border-2 border-accent-100 bg-accent-100/60 hover:bg-accent-100 text-amber-900 text-xs font-bold transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-shield-halved text-accent-600"></i>
+              Masuk Cepat sebagai Admin
+            </button>
+          </div>
+          <div class="mt-3 text-center">
+            <button type="button" onclick="resetAllDemoData()" class="text-[11px] text-slate-400 hover:text-rose-600 underline transition">
+              Reset ulang data simulasi ke awal
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. ANTARMUKA USER (SISWA)
+  ====================================================================== -->
+  <div id="app-siswa" class="hidden min-h-screen flex flex-col">
+    <!-- Top Navbar sesuai Mockup -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <!-- Brand Logo -->
+          <div class="flex items-center gap-3 cursor-pointer" onclick="navigateSiswa('beranda')">
+            <div class="w-10 h-10 rounded-xl bg-brand-900 text-accent-500 flex items-center justify-center text-lg font-bold shadow-sm">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div>
+              <span class="font-extrabold text-brand-900 text-lg tracking-tight block leading-none">Perpus Sekolah</span>
+              <span class="text-[11px] text-slate-500 font-medium">perpustakaan-sekolah.sch.id</span>
+            </div>
+          </div>
+
+          <!-- Navigasi Desktop -->
+          <nav class="hidden md:flex items-center gap-1.5">
+            <button onclick="navigateSiswa('beranda')" data-nav="beranda" class="siswa-nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition">
+              <i class="fa-solid fa-house mr-1.5"></i> Beranda
+            </button>
+            <button onclick="navigateSiswa('katalog')" data-nav="katalog" class="siswa-nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition">
+              <i class="fa-solid fa-layer-group mr-1.5"></i> Katalog
+            </button>
+            <button onclick="navigateSiswa('ebook')" data-nav="ebook" class="siswa-nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition">
+              <i class="fa-solid fa-tablet-screen-button mr-1.5"></i> E-Book
+            </button>
+            <button onclick="navigateSiswa('riwayat')" data-nav="riwayat" class="siswa-nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition">
+              <i class="fa-solid fa-clock-rotate-left mr-1.5"></i> Riwayat
+            </button>
+          </nav>
+
+          <!-- Profil Siswa & Switch Role di Pojok Kanan -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button onclick="quickLogin('admin')" title="Beralih ke Panel Petugas Admin" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition">
+              <i class="fa-solid fa-repeat"></i> Mode Admin
+            </button>
+
+            <button onclick="navigateSiswa('profil')" class="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-2xl hover:bg-slate-100 border border-slate-200 transition">
+              <div class="w-8 h-8 rounded-xl bg-brand-600 text-white font-bold text-xs flex items-center justify-center" id="nav-siswa-avatar">
+                MF
+              </div>
+              <div class="text-left hidden sm:block">
+                <div class="text-xs font-bold text-slate-800 leading-tight" id="nav-siswa-name">M. Fahri Yudiantara</div>
+                <div class="text-[10px] text-slate-500" id="nav-siswa-nis">3126510008</div>
+              </div>
+              <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigasi Mobile Bottom/Subbar -->
+        <div class="flex md:hidden items-center justify-between gap-1 py-2 border-t border-slate-100 overflow-x-auto">
+          <button onclick="navigateSiswa('beranda')" data-nav="beranda" class="siswa-nav-btn flex-1 py-2 px-2 rounded-xl text-xs font-semibold text-center whitespace-nowrap">
+            Beranda
+          </button>
+          <button onclick="navigateSiswa('katalog')" data-nav="katalog" class="siswa-nav-btn flex-1 py-2 px-2 rounded-xl text-xs font-semibold text-center whitespace-nowrap">
+            Katalog
+          </button>
+          <button onclick="navigateSiswa('ebook')" data-nav="ebook" class="siswa-nav-btn flex-1 py-2 px-2 rounded-xl text-xs font-semibold text-center whitespace-nowrap">
+            E-Book
+          </button>
+          <button onclick="navigateSiswa('riwayat')" data-nav="riwayat" class="siswa-nav-btn flex-1 py-2 px-2 rounded-xl text-xs font-semibold text-center whitespace-nowrap">
+            Riwayat
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama Siswa -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+      <!-- SUB-VIEW: BERANDA SISWA -->
+      <section id="siswa-sec-beranda" class="siswa-section space-y-8 animate-fade-in">
+        <!-- Hero Banner + Bilah Pencarian -->
+        <div class="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-700 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+          <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none">
+            <i class="fa-solid fa-book-open-reader text-[180px] -mr-6 -mb-8"></i>
+          </div>
+
+          <div class="max-w-2xl relative z-10">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-500/20 text-accent-500 text-xs font-bold mb-3 border border-accent-500/30">
+              <i class="fa-solid fa-sparkles"></i> Perpustakaan Digital Sekolah
+            </span>
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight mb-2">
+              Selamat Datang, <span id="hero-siswa-name">M. Fahri Yudiantara</span>!
+            </h1>
+            <p class="text-blue-100 text-sm sm:text-base mb-6">
+              Temukan referensi pelajaran, baca e-book langsung dari browser, atau pinjam buku fisik perpustakaan dengan mudah.
+            </p>
+
+            <!-- Bilah Pencarian Cepat -->
+            <form onsubmit="handleHeroSearch(event)" class="flex flex-col sm:flex-row gap-2.5 bg-white p-2 rounded-2xl shadow-lg">
+              <div class="flex-1 flex items-center pl-3">
+                <i class="fa-solid fa-magnifying-glass text-slate-400 mr-2.5"></i>
+                <input type="text" id="hero-search-input" placeholder="Cari judul, penulis, atau kategori..."
+                  class="w-full py-2 text-sm text-slate-800 placeholder-slate-400 outline-none bg-transparent" />
+              </div>
+              <button type="submit" class="px-6 py-2.5 bg-accent-500 hover:bg-accent-600 text-brand-900 font-bold text-sm rounded-xl transition shadow-sm">
+                Cari Buku
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Ringkasan Aktivitas Siswa -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-brand-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-book"></i>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-slate-900" id="stat-siswa-katalog">0</div>
+              <div class="text-xs font-medium text-slate-500">Koleksi Tersedia</div>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-accent-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-tablet-screen-button"></i>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-slate-900" id="stat-siswa-ebook">0</div>
+              <div class="text-xs font-medium text-slate-500">E-Book Siap Baca</div>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-hand-holding-heart"></i>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-slate-900" id="stat-siswa-dipinjam">0</div>
+              <div class="text-xs font-medium text-slate-500">Sedang Dipinjam</div>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4 cursor-pointer hover:border-brand-300 transition" onclick="navigateSiswa('riwayat')">
+            <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-slate-900" id="stat-siswa-riwayat">0</div>
+              <div class="text-xs font-medium text-slate-500">Total Riwayat</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Koleksi Terbaru (Sesuai Mockup Slide 5) -->
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900">Koleksi Terbaru</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Pilihan buku digital (E-Book) dan buku fisik terbaru di perpustakaan</p>
+            </div>
+            <button onclick="navigateSiswa('katalog')" class="text-sm font-semibold text-brand-600 hover:text-brand-800 flex items-center gap-1">
+              Lihat Semua <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+          </div>
+
+          <div id="beranda-koleksi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Kartu buku dirender lewat JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SUB-VIEW: KATALOG & PENCARIAN -->
+      <section id="siswa-sec-katalog" class="siswa-section hidden space-y-6 animate-fade-in">
+        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-bold text-slate-900" id="katalog-page-title">Katalog Perpustakaan</h1>
+              <p class="text-sm text-slate-500" id="katalog-page-subtitle">Telusuri seluruh koleksi buku fisik dan e-book sekolah</p>
+            </div>
+
+            <!-- Filter Tipe Koleksi -->
+            <div class="inline-flex p-1 bg-slate-100 rounded-xl self-start">
+              <button onclick="setKatalogTypeFilter('all')" data-type="all" class="katalog-type-btn px-4 py-2 rounded-lg text-xs font-bold transition bg-white text-brand-900 shadow-sm">
+                Semua
+              </button>
+              <button onclick="setKatalogTypeFilter('ebook')" data-type="ebook" class="katalog-type-btn px-4 py-2 rounded-lg text-xs font-bold transition text-slate-600">
+                E-Book
+              </button>
+              <button onclick="setKatalogTypeFilter('fisik')" data-type="fisik" class="katalog-type-btn px-4 py-2 rounded-lg text-xs font-bold transition text-slate-600">
+                Buku Fisik
+              </button>
+            </div>
+          </div>
+
+          <!-- Input Cari & Filter Kategori -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-2">
+            <div class="md:col-span-8 relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+              <input type="text" id="katalog-search-input" oninput="renderKatalogGrid()" placeholder="Cari berdasarkan judul buku, nama penulis, atau kata kunci..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none text-sm" />
+            </div>
+            <div class="md:col-span-4">
+              <select id="katalog-category-select" onchange="renderKatalogGrid()"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-brand-600 outline-none text-sm bg-white font-medium text-slate-700">
+                <option value="all">Semua Kategori</option>
+                <option value="Matematika">Matematika</option>
+                <option value="Sains">Sains & Biologi</option>
+                <option value="Sejarah">Sejarah & Sosial</option>
+                <option value="Sastra">Sastra & Novel</option>
+                <option value="Teknologi">Teknologi & Informatika</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hasil Grid Katalog -->
+        <div id="katalog-books-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Dirender dinamis -->
+        </div>
+      </section>
+
+      <!-- SUB-VIEW: HALAMAN BACA E-BOOK INTERAKTIF (Sesuai Mockup Slide 6) -->
+      <section id="siswa-sec-reader" class="siswa-section hidden animate-fade-in">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+          <!-- Header Reader -->
+          <div class="bg-brand-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <button onclick="closeEbookReader()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-arrow-left"></i> Kembali
+              </button>
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-accent-500 font-bold block">Pembaca E-Book Digital</span>
+                <h2 class="text-base sm:text-lg font-bold leading-tight" id="reader-book-title">Bumi dan Antariksa</h2>
+              </div>
+            </div>
+
+            <!-- Kontrol Tampilan & Font -->
+            <div class="flex items-center gap-2">
+              <div class="hidden sm:flex items-center bg-white/10 rounded-xl p-1 text-xs">
+                <button onclick="setReaderTheme('light')" class="px-2.5 py-1 rounded-lg hover:bg-white/20 transition" title="Mode Terang">Terang</button>
+                <button onclick="setReaderTheme('sepia')" class="px-2.5 py-1 rounded-lg hover:bg-white/20 transition" title="Mode Sepia">Sepia</button>
+                <button onclick="setReaderTheme('dark')" class="px-2.5 py-1 rounded-lg hover:bg-white/20 transition" title="Mode Gelap">Gelap</button>
+              </div>
+              <div class="flex items-center bg-white/10 rounded-xl p-1 text-xs">
+                <button onclick="changeReaderFontSize(-1)" class="px-2.5 py-1 rounded-lg hover:bg-white/20 font-bold" title="Perkecil Huruf">A-</button>
+                <button onclick="changeReaderFontSize(1)" class="px-2.5 py-1 rounded-lg hover:bg-white/20 font-bold" title="Perbesar Huruf">A+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Area Konten Halaman E-Book -->
+          <div id="reader-paper-container" class="p-6 sm:p-10 lg:p-14 min-h-[430px] transition-colors duration-200 bg-white text-slate-800">
+            <div class="max-w-3xl mx-auto">
+              <div class="flex items-center justify-between text-xs text-slate-400 pb-4 mb-6 border-b border-current/10">
+                <span id="reader-book-author">Penulis: Tim Sains Sekolah</span>
+                <span id="reader-chapter-label" class="font-semibold">Bagian 1</span>
+              </div>
+
+              <div id="reader-page-content" class="ebook-content-serif leading-relaxed space-y-4 text-base sm:text-lg">
+                <!-- Konten halaman buku -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Navigasi Halaman (Sesuai Mockup: Hal. X / Y, Sebelumnya, Berikutnya) -->
+          <div class="bg-slate-50 border-t border-slate-200 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+              <span>Halaman:</span>
+              <span class="px-3 py-1 rounded-lg bg-brand-50 text-brand-900 font-bold border border-brand-200" id="reader-page-indicator">Hal. 1 / 10</span>
+            </div>
+
+            <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+              <button id="btn-reader-prev" onclick="turnEbookPage(-1)" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-sm font-semibold text-slate-700 transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-chevron-left text-xs"></i> Sebelumnya
+              </button>
+              <button id="btn-reader-next" onclick="turnEbookPage(1)" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-40 disabled:pointer-events-none text-sm font-semibold text-white transition flex items-center justify-center gap-2 shadow-sm">
+                Berikutnya <i class="fa-solid fa-chevron-right text-xs"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUB-VIEW: RIWAYAT PEMINJAMAN (Sesuai Mockup Slide 6) -->
+      <section id="siswa-sec-riwayat" class="siswa-section hidden space-y-6 animate-fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">Riwayat Peminjaman</h1>
+            <p class="text-sm text-slate-500">Daftar buku fisik yang sedang diajukan, dipinjam, maupun telah dikembalikan</p>
+          </div>
+          <button onclick="navigateSiswa('katalog')" class="self-start px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition shadow-sm">
+            <i class="fa-solid fa-plus mr-1.5"></i> Pinjam Buku Lagi
+          </button>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <th class="py-4 px-6">Judul Buku</th>
+                  <th class="py-4 px-6">Tanggal Pinjam</th>
+                  <th class="py-4 px-6">Tenggat</th>
+                  <th class="py-4 px-6">Status</th>
+                  <th class="py-4 px-6 text-right">Keterangan</th>
+                </tr>
+              </thead>
+              <tbody id="siswa-riwayat-tbody" class="divide-y divide-slate-100 text-sm">
+                <!-- Baris riwayat dirender lewat JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUB-VIEW: PROFIL SISWA -->
+      <section id="siswa-sec-profil" class="siswa-section hidden max-w-2xl mx-auto animate-fade-in">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-brand-900 to-brand-700 h-28 relative"></div>
+          <div class="px-6 sm:px-8 pb-8">
+            <div class="relative -mt-12 mb-4 flex items-end justify-between">
+              <div class="w-24 h-24 rounded-3xl bg-accent-500 text-brand-900 border-4 border-white shadow-md flex items-center justify-center text-3xl font-extrabold" id="profil-avatar-lg">
+                MF
+              </div>
+              <button onclick="logoutUser()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold text-xs border border-rose-200 transition">
+                <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Keluar Akun
+              </button>
+            </div>
+
+            <h2 class="text-xl font-bold text-slate-900" id="profil-nama">M. Fahri Yudiantara</h2>
+            <p class="text-sm text-slate-500 mb-6">Anggota Perpustakaan Aktif</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-100 text-sm mb-6">
+              <div>
+                <span class="text-xs text-slate-400 block">Nomor Induk Siswa (NIS)</span>
+                <span class="font-bold text-slate-800" id="profil-nis">3126510008</span>
+              </div>
+              <div>
+                <span class="text-xs text-slate-400 block">Kelas / Jurusan</span>
+                <span class="font-bold text-slate-800" id="profil-kelas">XI IPA 1</span>
+              </div>
+              <div>
+                <span class="text-xs text-slate-400 block">Status Keanggotaan</span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 mt-0.5">Aktif</span>
+              </div>
+              <div>
+                <span class="text-xs text-slate-400 block">Akses E-Book</span>
+                <span class="font-semibold text-brand-700">24 Jam Penuh</span>
+              </div>
+            </div>
+
+            <form onsubmit="handleUpdateSiswaPassword(event)" class="space-y-3 border-t border-slate-100 pt-5">
+              <h3 class="text-sm font-bold text-slate-800">Ubah Kata Sandi Akun</h3>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <input type="password" id="profil-new-pass" required placeholder="Masukkan kata sandi baru..."
+                  class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-brand-600" />
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition">
+                  Simpan Sandi
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       3. ANTARMUKA ADMIN / PETUGAS PERPUS (Sesuai Mockup Slide 7)
+  ====================================================================== -->
+  <div id="app-admin" class="hidden min-h-screen flex flex-col lg:flex-row bg-slate-50">
+    
+    <!-- Sidebar Navigasi Samping -->
+    <aside class="w-full lg:w-64 bg-brand-900 text-white flex flex-col justify-between shrink-0">
+      <div>
+        <!-- Header Sidebar -->
+        <div class="p-6 border-b border-white/10 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-accent-500 text-brand-900 flex items-center justify-center font-extrabold text-lg">
+              <i class="fa-solid fa-book-bookmark"></i>
+            </div>
+            <div>
+              <span class="font-extrabold text-base block leading-none">Admin Perpus</span>
+              <span class="text-[11px] text-blue-200">Panel Petugas</span>
+            </div>
+          </div>
+          <button onclick="logoutUser()" class="lg:hidden px-3 py-1.5 rounded-lg bg-white/10 text-xs">Keluar</button>
+        </div>
+
+        <!-- Menu Samping sesuai Mockup Slide 7 -->
+        <nav class="p-3 flex lg:flex-col gap-1 overflow-x-auto">
+          <button onclick="navigateAdmin('dashboard')" data-admin-nav="dashboard" class="admin-nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition whitespace-nowrap">
+            <i class="fa-solid fa-chart-pie w-5 text-center"></i> Dashboard
+          </button>
+          <button onclick="navigateAdmin('buku')" data-admin-nav="buku" class="admin-nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition whitespace-nowrap">
+            <i class="fa-solid fa-book w-5 text-center"></i> Data Buku
+          </button>
+          <button onclick="navigateAdmin('ebook')" data-admin-nav="ebook" class="admin-nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition whitespace-nowrap">
+            <i class="fa-solid fa-file-pdf w-5 text-center"></i> E-Book
+          </button>
+          <button onclick="navigateAdmin('peminjaman')" data-admin-nav="peminjaman" class="admin-nav-btn flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition whitespace-nowrap">
+            <span class="flex items-center gap-3"><i class="fa-solid fa-clipboard-check w-5 text-center"></i> Peminjaman</span>
+            <span id="admin-pending-badge" class="hidden ml-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-accent-500 text-brand-900">0</span>
+          </button>
+          <button onclick="navigateAdmin('laporan')" data-admin-nav="laporan" class="admin-nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition whitespace-nowrap">
+            <i class="fa-solid fa-file-export w-5 text-center"></i> Laporan
+          </button>
+          <button onclick="navigateAdmin('siswa')" data-admin-nav="siswa" class="admin-nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition whitespace-nowrap">
+            <i class="fa-solid fa-user-graduate w-5 text-center"></i> Data Siswa
+          </button>
+        </nav>
+      </div>
+
+      <!-- Footer Sidebar -->
+      <div class="hidden lg:block p-4 border-t border-white/10 space-y-2">
+        <button onclick="quickLogin('siswa')" class="w-full py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-blue-100 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-repeat"></i> Beralih ke Mode Siswa
+        </button>
+        <button onclick="logoutUser()" class="w-full py-2.5 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-xs font-semibold text-rose-200 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-right-from-bracket"></i> Keluar Sistem
+        </button>
+      </div>
+    </aside>
+
+    <!-- Area Konten Utama Admin -->
+    <main class="flex-1 p-5 sm:p-8 overflow-y-auto">
+      <div class="max-w-6xl mx-auto">
+
+        <!-- ADMIN SEC 1: DASHBOARD (Sesuai Mockup Slide 7) -->
+        <section id="admin-sec-dashboard" class="admin-section space-y-6 animate-fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h1 class="text-2xl font-bold text-slate-900">Dashboard Perpustakaan</h1>
+              <p class="text-sm text-slate-500">Ringkasan koleksi, keanggotaan siswa, dan statistik peminjaman</p>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 self-start">
+              <i class="fa-regular fa-calendar mr-1.5 text-brand-600"></i> <span id="admin-today-date"></span>
+            </span>
+          </div>
+
+          <!-- 4 Kartu Ringkasan sesuai Mockup (Buku, E-Book, Siswa, Dipinjam) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-11 h-11 rounded-2xl bg-blue-50 text-brand-600 flex items-center justify-center text-lg"><i class="fa-solid fa-book"></i></span>
+                <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">Fisik</span>
+              </div>
+              <div class="text-3xl font-extrabold text-slate-900" id="dash-total-buku">0</div>
+              <div class="text-xs font-medium text-slate-500 mt-1">Total Eksemplar Buku</div>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-11 h-11 rounded-2xl bg-amber-50 text-accent-600 flex items-center justify-center text-lg"><i class="fa-solid fa-tablet-screen-button"></i></span>
+                <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-full">Digital</span>
+              </div>
+              <div class="text-3xl font-extrabold text-slate-900" id="dash-total-ebook">0</div>
+              <div class="text-xs font-medium text-slate-500 mt-1">Koleksi E-Book</div>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg"><i class="fa-solid fa-user-graduate"></i></span>
+                <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">Aktif</span>
+              </div>
+              <div class="text-3xl font-extrabold text-slate-900" id="dash-total-siswa">0</div>
+              <div class="text-xs font-medium text-slate-500 mt-1">Siswa Terdaftar</div>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg"><i class="fa-solid fa-hand-holding-heart"></i></span>
+                <span class="text-xs font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full">Sirkulasi</span>
+              </div>
+              <div class="text-3xl font-extrabold text-slate-900" id="dash-total-dipinjam">0</div>
+              <div class="text-xs font-medium text-slate-500 mt-1">Sedang Dipinjam</div>
+            </div>
+          </div>
+
+          <!-- Grafik Peminjaman per Bulan & Antrean Validasi Cepat -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="text-base font-bold text-slate-900">Peminjaman per Bulan</h2>
+                  <p class="text-xs text-slate-500">Tren transaksi peminjaman buku fisik perpustakaan</p>
+                </div>
+                <span class="text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-1 rounded-full">Tahun Ajaran Aktif</span>
+              </div>
+              <div class="h-64 w-full">
+                <canvas id="loansChart"></canvas>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <h2 class="text-base font-bold text-slate-900">Permintaan Validasi</h2>
+                  <button onclick="navigateAdmin('peminjaman')" class="text-xs font-semibold text-brand-600 hover:underline">Kelola Semua</button>
+                </div>
+                <div id="dash-pending-list" class="space-y-3">
+                  <!-- Daftar pengajuan menunggu persetujuan -->
+                </div>
+              </div>
+              <div class="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-400">
+                Setujui pengajuan siswa agar status berubah menjadi <strong>Dipinjam</strong>.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADMIN SEC 2: MANAJEMEN BUKU FISIK -->
+        <section id="admin-sec-buku" class="admin-section hidden space-y-6 animate-fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-bold text-slate-900">Manajemen Buku Fisik</h1>
+              <p class="text-sm text-slate-500">Tambah, ubah, hapus data buku fisik serta kelola ketersediaan stok</p>
+            </div>
+            <button onclick="openBookModal('fisik')" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition self-start">
+              <i class="fa-solid fa-plus mr-1.5"></i> Tambah Buku Fisik
+            </button>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-100">
+              <input type="text" id="admin-search-buku" oninput="renderAdminBukuTable()" placeholder="Cari judul buku fisik atau penulis..."
+                class="w-full sm:w-80 px-4 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-brand-600" />
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase text-slate-500">
+                    <th class="py-3.5 px-5">Judul & Penulis</th>
+                    <th class="py-3.5 px-5">Kategori</th>
+                    <th class="py-3.5 px-5">Stok Tersedia</th>
+                    <th class="py-3.5 px-5 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-buku-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADMIN SEC 3: MANAJEMEN E-BOOK -->
+        <section id="admin-sec-ebook" class="admin-section hidden space-y-6 animate-fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-bold text-slate-900">Manajemen E-Book</h1>
+              <p class="text-sm text-slate-500">Unggah konten e-book baru, atur kategori, sampul, dan status publikasi</p>
+            </div>
+            <button onclick="openBookModal('ebook')" class="px-5 py-2.5 rounded-xl bg-accent-500 hover:bg-accent-600 text-brand-900 text-sm font-bold shadow-sm transition self-start">
+              <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> Unggah E-Book Baru
+            </button>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase text-slate-500">
+                    <th class="py-3.5 px-5">Judul E-Book</th>
+                    <th class="py-3.5 px-5">Kategori</th>
+                    <th class="py-3.5 px-5">Jumlah Halaman</th>
+                    <th class="py-3.5 px-5">Publikasi</th>
+                    <th class="py-3.5 px-5 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-ebook-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADMIN SEC 4: VALIDASI PEMINJAMAN & PENGEMBALIAN -->
+        <section id="admin-sec-peminjaman" class="admin-section hidden space-y-6 animate-fade-in">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">Validasi Peminjaman & Pengembalian</h1>
+            <p class="text-sm text-slate-500">Setujui pengajuan peminjaman siswa atau catat pengembalian buku fisik</p>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase text-slate-500">
+                    <th class="py-3.5 px-5">Siswa</th>
+                    <th class="py-3.5 px-5">Judul Buku</th>
+                    <th class="py-3.5 px-5">Pinjam / Tenggat</th>
+                    <th class="py-3.5 px-5">Status</th>
+                    <th class="py-3.5 px-5 text-right">Validasi Petugas</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-peminjaman-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADMIN SEC 5: LAPORAN PINJAM -->
+        <section id="admin-sec-laporan" class="admin-section hidden space-y-6 animate-fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-bold text-slate-900">Laporan Peminjaman</h1>
+              <p class="text-sm text-slate-500">Rekapitulasi transaksi, buku terpopuler, dan keterlambatan pengembalian</p>
+            </div>
+            <button onclick="exportLoansCSV()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition self-start flex items-center gap-2">
+              <i class="fa-solid fa-file-csv"></i> Ekspor Laporan (CSV)
+            </button>
+          </div>
+
+          <!-- Ringkasan Status -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200">
+              <span class="text-xs text-slate-500 font-medium">Total Transaksi Tercatat</span>
+              <div class="text-2xl font-extrabold text-slate-900 mt-1" id="lap-total">0</div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200">
+              <span class="text-xs text-slate-500 font-medium">Buku Sudah Kembali</span>
+              <div class="text-2xl font-extrabold text-emerald-600 mt-1" id="lap-kembali">0</div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200">
+              <span class="text-xs text-slate-500 font-medium">Status Terlambat</span>
+              <div class="text-2xl font-extrabold text-rose-600 mt-1" id="lap-terlambat">0</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Buku Terpopuler -->
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+              <h2 class="text-base font-bold text-slate-900 mb-4"><i class="fa-solid fa-fire text-accent-500 mr-2"></i>Buku Paling Sering Dipinjam</h2>
+              <div id="lap-popular-list" class="space-y-3"></div>
+            </div>
+
+            <!-- Daftar Keterlambatan / Perhatian -->
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+              <h2 class="text-base font-bold text-slate-900 mb-4"><i class="fa-solid fa-triangle-exclamation text-rose-500 mr-2"></i>Catatan Keterlambatan</h2>
+              <div id="lap-late-list" class="space-y-3"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADMIN SEC 6: MANAJEMEN SISWA -->
+        <section id="admin-sec-siswa" class="admin-section hidden space-y-6 animate-fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-bold text-slate-900">Manajemen Data Siswa</h1>
+              <p class="text-sm text-slate-500">Kelola akun siswa: tambah anggota, ubah data, nonaktifkan, dan reset kata sandi</p>
+            </div>
+            <button onclick="openSiswaModal()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition self-start">
+              <i class="fa-solid fa-user-plus mr-1.5"></i> Tambah Siswa
+            </button>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase text-slate-500">
+                    <th class="py-3.5 px-5">NIS</th>
+                    <th class="py-3.5 px-5">Nama Siswa</th>
+                    <th class="py-3.5 px-5">Kelas</th>
+                    <th class="py-3.5 px-5">Status Akun</th>
+                    <th class="py-3.5 px-5 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-siswa-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       MODAL-MODAL INTERAKTIF (Pinjam Buku, Tambah/Edit Buku & Siswa)
+  ====================================================================== -->
+
+  <!-- Modal Konfirmasi Peminjaman Buku Fisik (Siswa) -->
+  <div id="modal-pinjam" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <h3 class="text-lg font-bold text-slate-900">Ajukan Peminjaman Buku</h3>
+        <button onclick="closeModal('modal-pinjam')" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitBorrowRequest(event)" class="mt-4 space-y-4">
+        <input type="hidden" id="pinjam-book-id" />
+        <div class="bg-brand-50/70 p-4 rounded-2xl border border-brand-100">
+          <span class="text-[11px] font-bold uppercase text-brand-600">Buku Fisik Perpustakaan</span>
+          <h4 class="font-bold text-slate-900 text-base mt-0.5" id="pinjam-book-title">Biologi Dasar</h4>
+          <p class="text-xs text-slate-500 mt-1" id="pinjam-book-author">Penulis • Sisa Stok: 5</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Pinjam</label>
+            <input type="text" id="pinjam-date-start" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-medium text-slate-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Durasi Pinjam</label>
+            <select id="pinjam-duration" onchange="updateBorrowDueDate()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium bg-white">
+              <option value="7">7 Hari (Standar)</option>
+              <option value="14">14 Hari (Tugas Proyek)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Perkiraan Tenggat Kembali</label>
+          <input type="text" id="pinjam-date-due" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-sm font-bold text-amber-900" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-3">
+          <button type="button" onclick="closeModal('modal-pinjam')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm">
+            Kirim Pengajuan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tambah / Edit Buku & E-Book (Admin) -->
+  <div id="modal-book-form" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto animate-fade-in">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <h3 class="text-lg font-bold text-slate-900" id="modal-book-heading">Tambah Buku</h3>
+        <button onclick="closeModal('modal-book-form')" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveBookForm(event)" class="mt-4 space-y-4">
+        <input type="hidden" id="form-book-id" />
+        <input type="hidden" id="form-book-type" />
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Judul Buku / E-Book</label>
+          <input type="text" id="form-book-title" required placeholder="Contoh: Fisika Modern SMA"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-brand-600" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Penulis</label>
+            <input type="text" id="form-book-author" required placeholder="Nama penulis"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-brand-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label>
+            <select id="form-book-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="Matematika">Matematika</option>
+              <option value="Sains">Sains</option>
+              <option value="Sejarah">Sejarah</option>
+              <option value="Sastra">Sastra</option>
+              <option value="Teknologi">Teknologi</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Field khusus Buku Fisik -->
+        <div id="field-group-fisik">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Jumlah Stok Eksemplar</label>
+          <input type="number" id="form-book-stock" min="0" value="5"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-brand-600" />
+        </div>
+
+        <!-- Field khusus E-Book -->
+        <div id="field-group-ebook" class="hidden space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Status Publikasi</label>
+              <select id="form-ebook-published" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                <option value="true">Publikasikan (Aktif)</option>
+                <option value="false">Draft (Sembunyikan)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Warna Sampul</label>
+              <select id="form-book-color" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                <option value="from-blue-700 to-indigo-900">Biru Akademik</option>
+                <option value="from-emerald-600 to-teal-800">Hijau Sains</option>
+                <option value="from-amber-500 to-orange-700">Emas Nusantara</option>
+                <option value="from-purple-600 to-indigo-800">Ungu Sastra</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Konten Materi E-Book (Pisahkan halaman dengan tanda <code>---</code>)</label>
+            <textarea id="form-ebook-content" rows="4" placeholder="Tulis isi halaman 1...&#10;---&#10;Tulis isi halaman 2..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-brand-600"></textarea>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('modal-book-form')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold">
+            Simpan Data
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tambah / Edit Data Siswa (Admin) -->
+  <div id="modal-siswa-form" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <h3 class="text-lg font-bold text-slate-900" id="modal-siswa-heading">Tambah Akun Siswa</h3>
+        <button onclick="closeModal('modal-siswa-form')" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveSiswaForm(event)" class="mt-4 space-y-4">
+        <input type="hidden" id="form-siswa-orig-nis" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">NIS (Nomor Induk Siswa)</label>
+          <input type="text" id="form-siswa-nis" required placeholder="Contoh: 3126510015"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-brand-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap Siswa</label>
+          <input type="text" id="form-siswa-nama" required placeholder="Nama lengkap"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-brand-600" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Kelas</label>
+            <input type="text" id="form-siswa-kelas" required placeholder="Contoh: XI IPA 1"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-brand-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Status Akun</label>
+            <select id="form-siswa-status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="Aktif">Aktif</option>
+              <option value="Nonaktif">Nonaktif</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('modal-siswa-form')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold">
+            Simpan Siswa
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT LOGIC & STATE MANAGEMENT (localStorage)
+  ====================================================================== -->
+  <script>
+    const STORAGE_KEY = 'perpus_sekolah_pbl_v1';
+
+    // Data Awal Sesuai Mockup Proposal
+    const DEFAULT_STATE = {
+      students: [
+        { nis: '3126510008', nama: 'M. Fahri Yudiantara', kelas: 'XI IPA 1', status: 'Aktif', password: '123' },
+        { nis: '3126510012', nama: 'Aulia Rahmawati', kelas: 'XI IPA 2', status: 'Aktif', password: '123' },
+        { nis: '3126510019', nama: 'Dimas Pratama Putra', kelas: 'X IPS 1', status: 'Aktif', password: '123' },
+        { nis: '3126510024', nama: 'Nadia Safitri', kelas: 'XII IPA 1', status: 'Nonaktif', password: '123' }
+      ],
+      books: [
+        {
+          id: 'bk-1',
+          title: 'Matematika XI',
+          author: 'Drs. Hendra Gunawan',
+          category: 'Matematika',
+          type: 'ebook',
+          stock: 0,
+          published: true,
+          color: 'from-blue-700 to-indigo-900',
+          icon: 'fa-square-root-variable',
+          pages: [
+            'Bab 1: Induksi Matematika & Barisan\n\nInduksi matematika merupakan metode pembuktian deduktif yang digunakan untuk membuktikan pernyataan matematis yang bergantung pada bilangan asli n. Langkah pertama adalah membuktikan pernyataan benar untuk basis n = 1.',
+            'Langkah Induksi (Hipotesis)\n\nAsumsikan pernyataan P(k) benar untuk suatu bilangan asli k. Selanjutnya, kita harus membuktikan bahwa P(k + 1) juga bernilai benar menggunakan asumsi tersebut.',
+            'Bab 2: Matriks dan Transformasi Geometri\n\nMatriks adalah susunan bilangan yang diatur menurut aturan baris dan kolom dalam suatu jajaran berbentuk persegi atau persegi panjang. Ordo matriks ditentukan oleh banyaknya baris dikali banyaknya kolom.'
+          ]
+        },
+        {
+          id: 'bk-2',
+          title: 'Biologi Dasar',
+          author: 'Dr. Siti Aminah, M.Si',
+          category: 'Sains',
+          type: 'fisik',
+          stock: 6,
+          published: true,
+          color: 'from-emerald-600 to-teal-800',
+          icon: 'fa-dna',
+          pages: []
+        },
+        {
+          id: 'bk-3',
+          title: 'Sejarah Dunia',
+          author: 'Prof. Bambang Purwanto',
+          category: 'Sejarah',
+          type: 'ebook',
+          stock: 0,
+          published: true,
+          color: 'from-amber-500 to-orange-700',
+          icon: 'fa-landmark',
+          pages: [
+            'Bagian 1: Peradaban Kuno Dunia\n\nPeradaban manusia awal berkembang di sekitar lembah sungai besar seperti Mesopotamia (Eufrat dan Tigris), Mesir Kuno (Sungai Nil), Lembah Sungai Indus, serta Sungai Kuning di Tiongkok.',
+            'Bagian 2: Jalur Sutra & Pertukaran Budaya\n\nJalur Sutra bukan sekadar rute perdagangan komoditas sutra dan rempah-rempah antara Timur dan Barat, melainkan jembatan pertukaran ilmu pengetahuan, teknologi kertas, serta kebudayaan.',
+            'Bagian 3: Revolusi Industri & Era Modern\n\nPenemuan mesin uap pada abad ke-18 mengubah struktur ekonomi agraris menjadi industri manufaktur modern yang berdampak pada perkembangan teknologi global hingga saat ini.'
+          ]
+        },
+        {
+          id: 'bk-4',
+          title: 'Novel Remaja',
+          author: 'Tere Liye / Koleksi Sastra',
+          category: 'Sastra',
+          type: 'fisik',
+          stock: 4,
+          published: true,
+          color: 'from-purple-600 to-indigo-800',
+          icon: 'fa-feather-pointed',
+          pages: []
+        },
+        {
+          id: 'bk-5',
+          title: 'Bumi dan Antariksa',
+          author: 'Tim Astronomi Sekolah',
+          category: 'Sains',
+          type: 'ebook',
+          stock: 0,
+          published: true,
+          color: 'from-sky-600 to-blue-950',
+          icon: 'fa-earth-asia',
+          pages: [
+            'Halaman 1: Mengenal Tata Surya Kita\n\nTata surya terdiri atas Matahari sebagai bintang pusat dan delapan planet yang mengelilinginya dalam orbit elips: Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, dan Neptunus.',
+            'Halaman 2: Lapisan Atmosfer Bumi\n\nAtmosfer Bumi terbagi menjadi troposfer, stratosfer, mesosfer, termosfer, dan eksosfer. Lapisan ozon di stratosfer berperan penting melindungi makhluk hidup dari radiasi ultraviolet Matahari.',
+            'Halaman 3: Rotasi dan Revolusi Bumi\n\nRotasi Bumi pada porosnya membutuhkan waktu sekitar 23 jam 56 menit yang menyebabkan terjadinya siang dan malam. Sementara revolusi Bumi mengelilingi Matahari memakan waktu 365,25 hari.',
+            'Halaman 4: Galaksi Bima Sakti & Alam Semesta\n\nTata surya kita berada di salah satu lengan spiral Galaksi Bima Sakti (Milky Way) yang memuat lebih dari 100 miliar bintang dan nebula.'
+          ]
+        },
+        {
+          id: 'bk-6',
+          title: 'Algoritma & Pemrograman Web',
+          author: 'Tim Informatika PENS',
+          category: 'Teknologi',
+          type: 'fisik',
+          stock: 8,
+          published: true,
+          color: 'from-slate-700 to-slate-900',
+          icon: 'fa-laptop-code',
+          pages: []
+        }
+      ],
+      loans: [
+        {
+          id: 'ln-101',
+          nis: '3126510008',
+          studentName: 'M. Fahri Yudiantara',
+          bookId: 'bk-1',
+          bookTitle: 'Matematika XI',
+          borrowDate: '12 Okt 2026',
+          dueDate: '19 Okt 2026',
+          status: 'Dipinjam'
+        },
+        {
+          id: 'ln-102',
+          nis: '3126510008',
+          studentName: 'M. Fahri Yudiantara',
+          bookId: 'bk-2',
+          bookTitle: 'Biologi Dasar',
+          borrowDate: '18 Sep 2026',
+          dueDate: '25 Sep 2026',
+          status: 'Kembali'
+        },
+        {
+          id: 'ln-103',
+          nis: '3126510008',
+          studentName: 'M. Fahri Yudiantara',
+          bookId: 'bk-3',
+          bookTitle: 'Sejarah Dunia',
+          borrowDate: '05 Sep 2026',
+          dueDate: '12 Sep 2026',
+          status: 'Terlambat'
+        },
+        {
+          id: 'ln-104',
+          nis: '3126510008',
+          studentName: 'M. Fahri Yudiantara',
+          bookId: 'bk-4',
+          bookTitle: 'Novel Remaja',
+          borrowDate: '20 Agu 2026',
+          dueDate: '27 Agu 2026',
+          status: 'Kembali'
+        },
+        {
+          id: 'ln-105',
+          nis: '3126510012',
+          studentName: 'Aulia Rahmawati',
+          bookId: 'bk-6',
+          bookTitle: 'Algoritma & Pemrograman Web',
+          borrowDate: '06 Des 2026',
+          dueDate: '13 Des 2026',
+          status: 'Menunggu'
+        }
+      ],
+      monthlyStats: [24, 31, 28, 35, 42, 46, 39, 51] // Mei - Des
+    };
+
+    let appState = loadState();
+    let currentUser = null; // { role: 'siswa' | 'admin', nis?: string, nama: string }
+    let currentLoginRole = 'siswa';
+    let katalogTypeFilter = 'all';
+
+    // State E-Book Reader
+    let activeReaderBook = null;
+    let currentReaderPage = 0;
+    let readerFontSizePx = 17;
+
+    let loansChartInstance = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.error('Gagal membaca storage:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Gagal menyimpan storage:', e);
+      }
+    }
+
+    function resetAllDemoData() {
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      showToast('Data simulasi berhasil diatur ulang ke kondisi awal.', 'success');
+    }
+
+    // Toast Notification Helper (Menggantikan alert)
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        warning: 'bg-amber-500 text-brand-900',
+        info: 'bg-brand-900 text-white'
+      };
+      const icons = {
+        success: 'fa-circle-check',
+        error: 'fa-circle-xmark',
+        warning: 'fa-triangle-exclamation',
+        info: 'fa-circle-info'
+      };
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl text-sm font-medium animate-fade-in ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(6px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 3200);
+    }
+
+    // =====================================================================
+    // LOGIN & AUTHENTICATION
+    // =====================================================================
+    function setLoginRoleTab(role) {
+      currentLoginRole = role;
+      const tabSiswa = document.getElementById('login-tab-siswa');
+      const tabAdmin = document.getElementById('login-tab-admin');
+      const label = document.getElementById('login-id-label');
+      const userInput = document.getElementById('login-username');
+      const passInput = document.getElementById('login-password');
+
+      if (role === 'siswa') {
+        tabSiswa.className = 'py-2.5 px-4 rounded-xl text-sm font-semibold transition-all bg-white text-brand-900 shadow-sm';
+        tabAdmin.className = 'py-2.5 px-4 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+        label.textContent = 'NIS / Username Siswa';
+        userInput.value = '3126510008';
+        passInput.value = '123';
+      } else {
+        tabAdmin.className = 'py-2.5 px-4 rounded-xl text-sm font-semibold transition-all bg-white text-brand-900 shadow-sm';
+        tabSiswa.className = 'py-2.5 px-4 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+        label.textContent = 'Username Petugas Admin';
+        userInput.value = 'admin';
+        passInput.value = 'admin123';
+      }
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('login-username').value.trim();
+
+      if (currentLoginRole === 'admin') {
+        if (idVal.toLowerCase() === 'admin' || idVal.toLowerCase() === 'petugas') {
+          quickLogin('admin');
+        } else {
+          showToast('Username admin tidak dikenali (gunakan: admin).', 'error');
+        }
+        return;
+      }
+
+      // Login Siswa
+      const found = appState.students.find(s => s.nis === idVal || s.nama.toLowerCase() === idVal.toLowerCase());
+      if (!found) {
+        showToast('NIS Siswa tidak ditemukan di database perpustakaan.', 'error');
+        return;
+      }
+      if (found.status !== 'Aktif') {
+        showToast('Akun siswa ini sedang dinonaktifkan oleh petugas.', 'error');
+        return;
+      }
+
+      currentUser = { role: 'siswa', nis: found.nis, nama: found.nama, kelas: found.kelas };
+      enterSiswaPortal();
+      showToast(`Selamat datang kembali, ${found.nama}!`, 'success');
+    }
+
+    function quickLogin(role) {
+      if (role === 'siswa') {
+        const defaultStudent = appState.students.find(s => s.status === 'Aktif') || appState.students[0];
+        currentUser = {
+          role: 'siswa',
+          nis: defaultStudent.nis,
+          nama: defaultStudent.nama,
+          kelas: defaultStudent.kelas
+        };
+        enterSiswaPortal();
+        showToast(`Masuk sebagai Siswa: ${defaultStudent.nama}`, 'success');
+      } else {
+        currentUser = { role: 'admin', nama: 'Petugas Perpustakaan' };
+        enterAdminPortal();
+        showToast('Masuk ke Panel Petugas Admin Perpus', 'success');
+      }
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      document.getElementById('app-siswa').classList.add('hidden');
+      document.getElementById('app-admin').classList.add('hidden');
+      document.getElementById('view-login').classList.remove('hidden');
+      showToast('Anda telah keluar dari sistem.', 'info');
+    }
+
+    // =====================================================================
+    // PORTAL SISWA LOGIC
+    // =====================================================================
+    function enterSiswaPortal() {
+      document.getElementById('view-login').classList.add('hidden');
+      document.getElementById('app-admin').classList.add('hidden');
+      document.getElementById('app-siswa').classList.remove('hidden');
+
+      // Set info identitas siswa
+      const initials = currentUser.nama.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+      document.getElementById('nav-siswa-avatar').textContent = initials;
+      document.getElementById('nav-siswa-name').textContent = currentUser.nama;
+      document.getElementById('nav-siswa-nis').textContent = currentUser.nis;
+      document.getElementById('hero-siswa-name').textContent = currentUser.nama;
+
+      document.getElementById('profil-avatar-lg').textContent = initials;
+      document.getElementById('profil-nama').textContent = currentUser.nama;
+      document.getElementById('profil-nis').textContent = currentUser.nis;
+      document.getElementById('profil-kelas').textContent = currentUser.kelas;
+
+      navigateSiswa('beranda');
+    }
+
+    function navigateSiswa(section) {
+      document.querySelectorAll('.siswa-section').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.siswa-nav-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-nav') === section || (section === 'ebook' && btn.getAttribute('data-nav') === 'ebook');
+        if (isMatch) {
+          btn.classList.add('bg-brand-50', 'text-brand-900');
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        } else {
+          btn.classList.remove('bg-brand-50', 'text-brand-900');
+          btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+        }
+      });
+
+      if (section === 'beranda') {
+        document.getElementById('siswa-sec-beranda').classList.remove('hidden');
+        renderSiswaBeranda();
+      } else if (section === 'katalog') {
+        document.getElementById('siswa-sec-katalog').classList.remove('hidden');
+        document.getElementById('katalog-page-title').textContent = 'Katalog Perpustakaan';
+        document.getElementById('katalog-page-subtitle').textContent = 'Telusuri seluruh koleksi buku fisik dan e-book sekolah';
+        setKatalogTypeFilter('all');
+      } else if (section === 'ebook') {
+        document.getElementById('siswa-sec-katalog').classList.remove('hidden');
+        document.getElementById('katalog-page-title').textContent = 'Koleksi E-Book Digital';
+        document.getElementById('katalog-page-subtitle').textContent = 'Baca buku elektronik langsung di browser kapan saja';
+        setKatalogTypeFilter('ebook');
+      } else if (section === 'riwayat') {
+        document.getElementById('siswa-sec-riwayat').classList.remove('hidden');
+        renderSiswaRiwayat();
+      } else if (section === 'profil') {
+        document.getElementById('siswa-sec-profil').classList.remove('hidden');
+      } else if (section === 'reader') {
+        document.getElementById('siswa-sec-reader').classList.remove('hidden');
+      }
+    }
+
+    function getVisibleBooks() {
+      return appState.books.filter(b => b.type === 'fisik' || b.published !== false);
+    }
+
+    function createBookCardHTML(book) {
+      const isEbook = book.type === 'ebook';
+      const badgeClass = isEbook
+        ? 'bg-amber-100 text-amber-800 border-amber-200'
+        : 'bg-blue-100 text-brand-800 border-blue-200';
+      const badgeText = isEbook ? 'E-Book' : 'Fisik';
+
+      const stockInfo = isEbook
+        ? `<span class="text-xs text-emerald-600 font-medium"><i class="fa-solid fa-wifi mr-1"></i>Baca Online (${book.pages ? book.pages.length : 1} Hal.)</span>`
+        : `<span class="text-xs ${book.stock > 0 ? 'text-slate-600' : 'text-rose-600 font-bold'}"><i class="fa-solid fa-cubes mr-1"></i>Stok: ${book.stock} eks</span>`;
+
+      const actionBtn = isEbook
+        ? `<button onclick="openEbookReader('${book.id}')" class="w-full py-2.5 px-4 rounded-xl bg-accent-500 hover:bg-accent-600 text-brand-900 font-bold text-xs transition flex items-center justify-center gap-2 shadow-xs">
+             <i class="fa-solid fa-book-open"></i> Baca
+           </button>`
+        : `<button onclick="openBorrowModal('${book.id}')" ${book.stock <= 0 ? 'disabled' : ''} class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-xs">
+             <i class="fa-solid fa-hand-holding"></i> ${book.stock > 0 ? 'Pinjam' : 'Stok Habis'}
+           </button>`;
+
+      return `
+        <div class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col justify-between group">
+          <div>
+            <!-- Sampul Visual Buku -->
+            <div class="h-40 bg-gradient-to-br ${book.color || 'from-brand-800 to-brand-900'} p-5 text-white flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between relative z-10">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border ${badgeClass} shadow-xs">
+                  ${badgeText}
+                </span>
+                <span class="text-[11px] bg-black/25 backdrop-blur-xs px-2.5 py-0.5 rounded-full text-white/90">
+                  ${book.category}
+                </span>
+              </div>
+              <div class="relative z-10 flex items-end justify-between">
+                <i class="fa-solid ${book.icon || 'fa-book'} text-4xl text-white/90 group-hover:scale-110 transition-transform"></i>
+              </div>
+              <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/10"></div>
+            </div>
+
+            <!-- Info Buku -->
+            <div class="p-5 pb-3">
+              <h3 class="font-bold text-slate-900 text-base leading-snug line-clamp-1" title="${book.title}">${book.title}</h3>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-1">${book.author}</p>
+              <div class="mt-3 pt-2.5 border-t border-slate-100">
+                ${stockInfo}
+              </div>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5">
+            ${actionBtn}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSiswaBeranda() {
+      const visible = getVisibleBooks();
+      const ebooks = visible.filter(b => b.type === 'ebook');
+      const myLoans = appState.loans.filter(l => l.nis === currentUser.nis);
+      const activeLoans = myLoans.filter(l => l.status === 'Dipinjam' || l.status === 'Menunggu' || l.status === 'Terlambat');
+
+      document.getElementById('stat-siswa-katalog').textContent = visible.length;
+      document.getElementById('stat-siswa-ebook').textContent = ebooks.length;
+      document.getElementById('stat-siswa-dipinjam').textContent = activeLoans.length;
+      document.getElementById('stat-siswa-riwayat').textContent = myLoans.length;
+
+      // Tampilkan 4 koleksi utama (sesuai mockup: Matematika XI, Biologi Dasar, Sejarah Dunia, Novel Remaja)
+      const grid = document.getElementById('beranda-koleksi-grid');
+      grid.innerHTML = visible.slice(0, 4).map(createBookCardHTML).join('');
+    }
+
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('hero-search-input').value.trim();
+      navigateSiswa('katalog');
+      document.getElementById('katalog-search-input').value = q;
+      renderKatalogGrid();
+    }
+
+    function setKatalogTypeFilter(type) {
+      katalogTypeFilter = type;
+      document.querySelectorAll('.katalog-type-btn').forEach(btn => {
+        if (btn.getAttribute('data-type') === type) {
+          btn.className = 'katalog-type-btn px-4 py-2 rounded-lg text-xs font-bold transition bg-white text-brand-900 shadow-sm';
+        } else {
+          btn.className = 'katalog-type-btn px-4 py-2 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+        }
+      });
+      renderKatalogGrid();
+    }
+
+    function renderKatalogGrid() {
+      const q = (document.getElementById('katalog-search-input').value || '').toLowerCase();
+      const cat = document.getElementById('katalog-category-select').value;
+      const grid = document.getElementById('katalog-books-grid');
+
+      const filtered = getVisibleBooks().filter(book => {
+        const matchType = katalogTypeFilter === 'all' || book.type === katalogTypeFilter;
+        const matchCat = cat === 'all' || book.category === cat;
+        const matchSearch = !q ||
+          book.title.toLowerCase().includes(q) ||
+          book.author.toLowerCase().includes(q) ||
+          book.category.toLowerCase().includes(q);
+        return matchType && matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl border border-slate-200 p-12 text-center">
+            <i class="fa-solid fa-magnifying-glass text-4xl text-slate-300 mb-3"></i>
+            <h3 class="font-bold text-slate-800">Buku tidak ditemukan</h3>
+            <p class="text-xs text-slate-500 mt-1">Coba kata kunci pencarian lain atau ubah filter kategori.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(createBookCardHTML).join('');
+    }
+
+    // =====================================================================
+    // E-BOOK READER INTERAKTIF
+    // =====================================================================
+    function openEbookReader(bookId) {
+      const book = appState.books.find(b => b.id === bookId);
+      if (!book) return;
+      activeReaderBook = book;
+      currentReaderPage = 0;
+
+      document.getElementById('reader-book-title').textContent = book.title;
+      document.getElementById('reader-book-author').textContent = `Penulis: ${book.author} • Kategori: ${book.category}`;
+      navigateSiswa('reader');
+      renderReaderPage();
+    }
+
+    function closeEbookReader() {
+      activeReaderBook = null;
+      navigateSiswa('ebook');
+    }
+
+    function renderReaderPage() {
+      if (!activeReaderBook) return;
+      const pages = (activeReaderBook.pages && activeReaderBook.pages.length > 0)
+        ? activeReaderBook.pages
+        : ['Konten e-book sedang disiapkan oleh petugas perpustakaan.'];
+
+      const total = pages.length;
+      const rawText = pages[currentReaderPage] || '';
+      const paragraphs = rawText.split('\n\n').map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+
+      document.getElementById('reader-chapter-label').textContent = `Halaman ${currentReaderPage + 1} dari ${total}`;
+      document.getElementById('reader-page-indicator').textContent = `Hal. ${currentReaderPage + 1} / ${total}`;
+      document.getElementById('reader-page-content').innerHTML = paragraphs;
+      document.getElementById('reader-page-content').style.fontSize = `${readerFontSizePx}px`;
+
+      document.getElementById('btn-reader-prev').disabled = currentReaderPage <= 0;
+      document.getElementById('btn-reader-next').disabled = currentReaderPage >= total - 1;
+    }
+
+    function turnEbookPage(delta) {
+      if (!activeReaderBook) return;
+      const total = activeReaderBook.pages ? activeReaderBook.pages.length : 1;
+      const next = currentReaderPage + delta;
+      if (next >= 0 && next < total) {
+        currentReaderPage = next;
+        renderReaderPage();
+      }
+    }
+
+    function changeReaderFontSize(delta) {
+      readerFontSizePx = Math.min(24, Math.max(14, readerFontSizePx + delta));
+      document.getElementById('reader-page-content').style.fontSize = `${readerFontSizePx}px`;
+    }
+
+    function setReaderTheme(theme) {
+      const box = document.getElementById('reader-paper-container');
+      box.classList.remove('bg-white', 'text-slate-800', 'bg-amber-50', 'text-amber-950', 'bg-slate-900', 'text-slate-100');
+      if (theme === 'sepia') {
+        box.classList.add('bg-amber-50', 'text-amber-950');
+      } else if (theme === 'dark') {
+        box.classList.add('bg-slate-900', 'text-slate-100');
+      } else {
+        box.classList.add('bg-white', 'text-slate-800');
+      }
+    }
+
+    // =====================================================================
+    // PEMINJAMAN BUKU FISIK & RIWAYAT SISWA
+    // =====================================================================
+    function formatIndoDate(dateObj) {
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      const m = months[dateObj.getMonth()];
+      const y = dateObj.getFullYear();
+      return `${d} ${m} ${y}`;
+    }
+
+    function openBorrowModal(bookId) {
+      const book = appState.books.find(b => b.id === bookId);
+      if (!book || book.stock <= 0) return;
+
+      document.getElementById('pinjam-book-id').value = book.id;
+      document.getElementById('pinjam-book-title').textContent = book.title;
+      document.getElementById('pinjam-book-author').textContent = `${book.author} • Sisa Stok: ${book.stock} eksemplar`;
+
+      const today = new Date();
+      document.getElementById('pinjam-date-start').value = formatIndoDate(today);
+      updateBorrowDueDate();
+
+      openModal('modal-pinjam');
+    }
+
+    function updateBorrowDueDate() {
+      const days = parseInt(document.getElementById('pinjam-duration').value || '7', 10);
+      const due = new Date();
+      due.setDate(due.getDate() + days);
+      document.getElementById('pinjam-date-due').value = formatIndoDate(due);
+    }
+
+    function submitBorrowRequest(e) {
+      e.preventDefault();
+      const bookId = document.getElementById('pinjam-book-id').value;
+      const book = appState.books.find(b => b.id === bookId);
+      if (!book) return;
+
+      const newLoan = {
+        id: 'ln-' + Date.now(),
+        nis: currentUser.nis,
+        studentName: currentUser.nama,
+        bookId: book.id,
+        bookTitle: book.title,
+        borrowDate: document.getElementById('pinjam-date-start').value,
+        dueDate: document.getElementById('pinjam-date-due').value,
+        status: 'Menunggu'
+      };
+
+      appState.loans.unshift(newLoan);
+      saveState();
+      closeModal('modal-pinjam');
+      showToast(`Pengajuan pinjam "${book.title}" dikirim! Menunggu persetujuan petugas.`, 'success');
+      navigateSiswa('riwayat');
+    }
+
+    function getStatusBadgeHTML(status) {
+      switch (status) {
+        case 'Dipinjam':
+          return `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-brand-800">Dipinjam</span>`;
+        case 'Kembali':
+          return `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Kembali</span>`;
+        case 'Terlambat':
+          return `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">Terlambat</span>`;
+        case 'Menunggu':
+          return `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Menunggu Validasi</span>`;
+        case 'Ditolak':
+          return `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600">Ditolak</span>`;
+        default:
+          return `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">${status}</span>`;
+      }
+    }
+
+    function renderSiswaRiwayat() {
+      const tbody = document.getElementById('siswa-riwayat-tbody');
+      const myLoans = appState.loans.filter(l => l.nis === currentUser.nis);
+
+      if (myLoans.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-400">Belum ada riwayat peminjaman buku.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = myLoans.map(item => `
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-4 px-6 font-bold text-slate-900">${item.bookTitle}</td>
+          <td class="py-4 px-6 text-slate-600">${item.borrowDate}</td>
+          <td class="py-4 px-6 text-slate-600 font-medium">${item.dueDate}</td>
+          <td class="py-4 px-6">${getStatusBadgeHTML(item.status)}</td>
+          <td class="py-4 px-6 text-right text-xs text-slate-500">
+            ${item.status === 'Menunggu' ? 'Silakan ambil di meja petugas setelah disetujui' :
+              item.status === 'Terlambat' ? 'Harap segera dikembalikan ke perpus' :
+              item.status === 'Dipinjam' ? 'Jaga kondisi buku dengan baik' : 'Selesai'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function handleUpdateSiswaPassword(e) {
+      e.preventDefault();
+      const newPass = document.getElementById('profil-new-pass').value.trim();
+      if (!newPass) return;
+      const idx = appState.students.findIndex(s => s.nis === currentUser.nis);
+      if (idx !== -1) {
+        appState.students[idx].password = newPass;
+        saveState();
+      }
+      document.getElementById('profil-new-pass').value = '';
+      showToast('Kata sandi akun siswa berhasil diperbarui.', 'success');
+    }
+
+    // =====================================================================
+    // PORTAL ADMIN (PETUGAS PERPUS) LOGIC
+    // =====================================================================
+    function enterAdminPortal() {
+      document.getElementById('view-login').classList.add('hidden');
+      document.getElementById('app-siswa').classList.add('hidden');
+      document.getElementById('app-admin').classList.remove('hidden');
+
+      document.getElementById('admin-today-date').textContent = formatIndoDate(new Date());
+      updateAdminPendingBadge();
+      navigateAdmin('dashboard');
+    }
+
+    function updateAdminPendingBadge() {
+      const pendingCount = appState.loans.filter(l => l.status === 'Menunggu').length;
+      const badge = document.getElementById('admin-pending-badge');
+      if (pendingCount > 0) {
+        badge.textContent = pendingCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function navigateAdmin(section) {
+      document.querySelectorAll('.admin-section').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+        if (btn.getAttribute('data-admin-nav') === section) {
+          btn.classList.add('bg-white/15', 'text-accent-500');
+          btn.classList.remove('text-blue-100', 'hover:bg-white/10');
+        } else {
+          btn.classList.remove('bg-white/15', 'text-accent-500');
+          btn.classList.add('text-blue-100', 'hover:bg-white/10');
+        }
+      });
+
+      document.getElementById(`admin-sec-${section}`).classList.remove('hidden');
+
+      if (section === 'dashboard') renderAdminDashboard();
+      if (section === 'buku') renderAdminBukuTable();
+      if (section === 'ebook') renderAdminEbookTable();
+      if (section === 'peminjaman') renderAdminPeminjamanTable();
+      if (section === 'laporan') renderAdminLaporan();
+      if (section === 'siswa') renderAdminSiswaTable();
+    }
+
+    function renderAdminDashboard() {
+      const totalStock = appState.books.filter(b => b.type === 'fisik').reduce((sum, b) => sum + Number(b.stock || 0), 0);
+      const totalEbooks = appState.books.filter(b => b.type === 'ebook').length;
+      const activeStudents = appState.students.filter(s => s.status === 'Aktif').length;
+      const activeLoans = appState.loans.filter(l => l.status === 'Dipinjam' || l.status === 'Terlambat').length;
+
+      document.getElementById('dash-total-buku').textContent = totalStock;
+      document.getElementById('dash-total-ebook').textContent = totalEbooks;
+      document.getElementById('dash-total-siswa').textContent = activeStudents;
+      document.getElementById('dash-total-dipinjam').textContent = activeLoans;
+
+      // Render Daftar Validasi Cepat
+      const pendingLoans = appState.loans.filter(l => l.status === 'Menunggu');
+      const listEl = document.getElementById('dash-pending-list');
+      if (pendingLoans.length === 0) {
+        listEl.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 text-xs text-slate-500 text-center">Semua pengajuan peminjaman sudah divalidasi.</div>`;
+      } else {
+        listEl.innerHTML = pendingLoans.slice(0, 4).map(l => `
+          <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-slate-900">${l.bookTitle}</div>
+              <div class="text-[11px] text-slate-600">${l.studentName} (${l.nis})</div>
+            </div>
+            <button onclick="approveLoan('${l.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shrink-0">
+              Setujui
+            </button>
+          </div>
+        `).join('');
+      }
+
+      // Render Chart.js
+      const ctx = document.getElementById('loansChart');
+      if (loansChartInstance) loansChartInstance.destroy();
+      loansChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+          datasets: [{
+            label: 'Jumlah Peminjaman',
+            data: appState.monthlyStats,
+            backgroundColor: '#2563eb',
+            hoverBackgroundColor: '#f59e0b',
+            borderRadius: 8,
+            barThickness: 24
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    // Manajemen Buku Fisik
+    function renderAdminBukuTable() {
+      const q = (document.getElementById('admin-search-buku').value || '').toLowerCase();
+      const tbody = document.getElementById('admin-buku-tbody');
+      const fisikBooks = appState.books.filter(b => b.type === 'fisik' && (
+        b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q)
+      ));
+
+      tbody.innerHTML = fisikBooks.map(b => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3.5 px-5">
+            <div class="font-bold text-slate-900">${b.title}</div>
+            <div class="text-xs text-slate-500">${b.author}</div>
+          </td>
+          <td class="py-3.5 px-5"><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-medium">${b.category}</span></td>
+          <td class="py-3.5 px-5 font-bold ${b.stock > 0 ? 'text-emerald-600' : 'text-rose-600'}">${b.stock} Eksemplar</td>
+          <td class="py-3.5 px-5 text-right space-x-1.5">
+            <button onclick="openBookModal('fisik', '${b.id}')" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-brand-700 text-xs font-semibold">Edit</button>
+            <button onclick="deleteBook('${b.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Hapus</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Manajemen E-Book
+    function renderAdminEbookTable() {
+      const tbody = document.getElementById('admin-ebook-tbody');
+      const ebooks = appState.books.filter(b => b.type === 'ebook');
+
+      tbody.innerHTML = ebooks.map(b => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3.5 px-5">
+            <div class="font-bold text-slate-900">${b.title}</div>
+            <div class="text-xs text-slate-500">${b.author}</div>
+          </td>
+          <td class="py-3.5 px-5"><span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-medium">${b.category}</span></td>
+          <td class="py-3.5 px-5 text-slate-600">${b.pages ? b.pages.length : 1} Halaman</td>
+          <td class="py-3.5 px-5">
+            <button onclick="toggleEbookPublish('${b.id}')" class="px-2.5 py-1 rounded-full text-xs font-bold ${b.published ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'}">
+              ${b.published ? 'Publikasi Aktif' : 'Draft'}
+            </button>
+          </td>
+          <td class="py-3.5 px-5 text-right space-x-1.5">
+            <button onclick="openBookModal('ebook', '${b.id}')" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-brand-700 text-xs font-semibold">Edit</button>
+            <button onclick="deleteBook('${b.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Hapus</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openBookModal(type, bookId = null) {
+      document.getElementById('form-book-type').value = type;
+      document.getElementById('form-book-id').value = bookId || '';
+
+      const isEbook = type === 'ebook';
+      document.getElementById('field-group-fisik').classList.toggle('hidden', isEbook);
+      document.getElementById('field-group-ebook').classList.toggle('hidden', !isEbook);
+
+      if (bookId) {
+        const book = appState.books.find(b => b.id === bookId);
+        document.getElementById('modal-book-heading').textContent = isEbook ? 'Edit E-Book' : 'Edit Buku Fisik';
+        document.getElementById('form-book-title').value = book.title;
+        document.getElementById('form-book-author').value = book.author;
+        document.getElementById('form-book-category').value = book.category;
+        document.getElementById('form-book-stock').value = book.stock || 0;
+        document.getElementById('form-ebook-published').value = String(book.published !== false);
+        document.getElementById('form-book-color').value = book.color || 'from-blue-700 to-indigo-900';
+        document.getElementById('form-ebook-content').value = (book.pages || []).join('\n---\n');
+      } else {
+        document.getElementById('modal-book-heading').textContent = isEbook ? 'Unggah E-Book Baru' : 'Tambah Buku Fisik';
+        document.getElementById('form-book-title').value = '';
+        document.getElementById('form-book-author').value = '';
+        document.getElementById('form-book-stock').value = 5;
+        document.getElementById('form-ebook-published').value = 'true';
+        document.getElementById('form-ebook-content').value = 'Halaman 1: Pendahuluan materi...\n---\nHalaman 2: Pembahasan inti materi...';
+      }
+
+      openModal('modal-book-form');
+    }
+
+    function saveBookForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('form-book-id').value;
+      const type = document.getElementById('form-book-type').value;
+      const title = document.getElementById('form-book-title').value.trim();
+      const author = document.getElementById('form-book-author').value.trim();
+      const category = document.getElementById('form-book-category').value;
+      const stock = parseInt(document.getElementById('form-book-stock').value || '0', 10);
+      const published = document.getElementById('form-ebook-published').value === 'true';
+      const color = document.getElementById('form-book-color').value;
+      const rawContent = document.getElementById('form-ebook-content').value;
+      const pages = rawContent.split('---').map(p => p.trim()).filter(Boolean);
+
+      if (id) {
+        const idx = appState.books.findIndex(b => b.id === id);
+        if (idx !== -1) {
+          appState.books[idx] = {
+            ...appState.books[idx],
+            title, author, category,
+            stock: type === 'fisik' ? stock : 0,
+            published, color,
+            pages: type === 'ebook' ? (pages.length ? pages : ['Halaman 1']) : []
+          };
+        }
+        showToast('Perubahan data berhasil disimpan.', 'success');
+      } else {
+        appState.books.unshift({
+          id: 'bk-' + Date.now(),
+          title, author, category, type,
+          stock: type === 'fisik' ? stock : 0,
+          published,
+          color: type === 'ebook' ? color : 'from-brand-800 to-brand-900',
+          icon: type === 'ebook' ? 'fa-tablet-screen-button' : 'fa-book',
+          pages: type === 'ebook' ? (pages.length ? pages : ['Halaman 1']) : []
+        });
+        showToast(type === 'ebook' ? 'E-Book baru berhasil diunggah!' : 'Buku fisik baru berhasil ditambahkan!', 'success');
+      }
+
+      saveState();
+      closeModal('modal-book-form');
+      if (type === 'ebook') renderAdminEbookTable();
+      else renderAdminBukuTable();
+    }
+
+    function toggleEbookPublish(id) {
+      const book = appState.books.find(b => b.id === id);
+      if (!book) return;
+      book.published = !book.published;
+      saveState();
+      renderAdminEbookTable();
+      showToast(`Status publikasi "${book.title}" diubah.`, 'info');
+    }
+
+    function deleteBook(id) {
+      const book = appState.books.find(b => b.id === id);
+      if (!book) return;
+      appState.books = appState.books.filter(b => b.id !== id);
+      saveState();
+      if (book.type === 'ebook') renderAdminEbookTable();
+      else renderAdminBukuTable();
+      showToast(`"${book.title}" telah dihapus dari katalog.`, 'warning');
+    }
+
+    // Validasi Peminjaman & Pengembalian
+    function renderAdminPeminjamanTable() {
+      const tbody = document.getElementById('admin-peminjaman-tbody');
+      tbody.innerHTML = appState.loans.map(l => {
+        let actions = `<span class="text-xs text-slate-400">Selesai</span>`;
+        if (l.status === 'Menunggu') {
+          actions = `
+            <button onclick="approveLoan('${l.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Setujui</button>
+            <button onclick="rejectLoan('${l.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Tolak</button>
+          `;
+        } else if (l.status === 'Dipinjam' || l.status === 'Terlambat') {
+          actions = `
+            <button onclick="returnLoan('${l.id}')" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">Catat Kembali</button>
+          `;
+        }
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3.5 px-5">
+              <div class="font-bold text-slate-900">${l.studentName}</div>
+              <div class="text-xs text-slate-500">NIS: ${l.nis}</div>
+            </td>
+            <td class="py-3.5 px-5 font-semibold text-slate-800">${l.bookTitle}</td>
+            <td class="py-3.5 px-5 text-xs text-slate-600">
+              <div>Pinjam: ${l.borrowDate}</div>
+              <div class="font-semibold text-slate-800">Tenggat: ${l.dueDate}</div>
+            </td>
+            <td class="py-3.5 px-5">${getStatusBadgeHTML(l.status)}</td>
+            <td class="py-3.5 px-5 text-right space-x-1.5">${actions}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function approveLoan(loanId) {
+      const loan = appState.loans.find(l => l.id === loanId);
+      if (!loan) return;
+      const book = appState.books.find(b => b.id === loan.bookId);
+      if (book && book.type === 'fisik') {
+        if (book.stock <= 0) {
+          showToast('Stok buku fisik habis, tidak dapat menyetujui.', 'error');
+          return;
+        }
+        book.stock -= 1;
+      }
+      loan.status = 'Dipinjam';
+      appState.monthlyStats[appState.monthlyStats.length - 1] += 1;
+      saveState();
+      updateAdminPendingBadge();
+      renderAdminDashboard();
+      renderAdminPeminjamanTable();
+      showToast(`Peminjaman "${loan.bookTitle}" oleh ${loan.studentName} disetujui.`, 'success');
+    }
+
+    function rejectLoan(loanId) {
+      const loan = appState.loans.find(l => l.id === loanId);
+      if (!loan) return;
+      loan.status = 'Ditolak';
+      saveState();
+      updateAdminPendingBadge();
+      renderAdminPeminjamanTable();
+      showToast('Pengajuan peminjaman ditolak.', 'warning');
+    }
+
+    function returnLoan(loanId) {
+      const loan = appState.loans.find(l => l.id === loanId);
+      if (!loan) return;
+      const book = appState.books.find(b => b.id === loan.bookId);
+      if (book && book.type === 'fisik') {
+        book.stock += 1;
+      }
+      loan.status = 'Kembali';
+      saveState();
+      renderAdminPeminjamanTable();
+      showToast(`Pengembalian buku "${loan.bookTitle}" berhasil dicatat.`, 'success');
+    }
+
+    // Laporan & Ekspor CSV
+    function renderAdminLaporan() {
+      const total = appState.loans.length;
+      const kembali = appState.loans.filter(l => l.status === 'Kembali').length;
+      const terlambat = appState.loans.filter(l => l.status === 'Terlambat').length;
+
+      document.getElementById('lap-total').textContent = total;
+      document.getElementById('lap-kembali').textContent = kembali;
+      document.getElementById('lap-terlambat').textContent = terlambat;
+
+      // Hitung Buku Terpopuler
+      const counts = {};
+      appState.loans.forEach(l => {
+        counts[l.bookTitle] = (counts[l.bookTitle] || 0) + 1;
+      });
+      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+
+      document.getElementById('lap-popular-list').innerHTML = sorted.map(([title, cnt], idx) => `
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-100">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-brand-900 text-accent-500 font-bold text-xs flex items-center justify-center">#${idx + 1}</span>
+            <span class="text-sm font-bold text-slate-800">${title}</span>
+          </div>
+          <span class="text-xs font-bold text-brand-700 bg-brand-50 px-3 py-1 rounded-full">${cnt}x Dipinjam</span>
+        </div>
+      `).join('');
+
+      // Daftar Keterlambatan
+      const lateItems = appState.loans.filter(l => l.status === 'Terlambat');
+      document.getElementById('lap-late-list').innerHTML = lateItems.length
+        ? lateItems.map(l => `
+          <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-between">
+            <div>
+              <div class="text-sm font-bold text-rose-900">${l.bookTitle}</div>
+              <div class="text-xs text-rose-700">${l.studentName} • Tenggat: ${l.dueDate}</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-600 text-white">Terlambat</span>
+          </div>
+        `).join('')
+        : `<div class="p-6 text-center text-xs text-slate-400 bg-slate-50 rounded-2xl">Tidak ada keterlambatan pengembalian saat ini.</div>`;
+    }
+
+    function exportLoansCSV() {
+      const headers = ['ID Transaksi', 'NIS', 'Nama Siswa', 'Judul Buku', 'Tanggal Pinjam', 'Tenggat', 'Status'];
+      const rows = appState.loans.map(l => [
+        l.id, l.nis, `"${l.studentName}"`, `"${l.bookTitle}"`, l.borrowDate, l.dueDate, l.status
+      ]);
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', `Laporan_Perpustakaan_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('File laporan CSV berhasil diunduh.', 'success');
+    }
+
+    // Manajemen Data Siswa
+    function renderAdminSiswaTable() {
+      const tbody = document.getElementById('admin-siswa-tbody');
+      tbody.innerHTML = appState.students.map(s => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3.5 px-5 font-mono text-xs font-bold text-slate-700">${s.nis}</td>
+          <td class="py-3.5 px-5 font-bold text-slate-900">${s.nama}</td>
+          <td class="py-3.5 px-5 text-slate-600">${s.kelas}</td>
+          <td class="py-3.5 px-5">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${s.status === 'Aktif' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'}">
+              ${s.status}
+            </span>
+          </td>
+          <td class="py-3.5 px-5 text-right space-x-1">
+            <button onclick="openSiswaModal('${s.nis}')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-brand-700 text-xs font-semibold">Edit</button>
+            <button onclick="toggleSiswaStatus('${s.nis}')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold">
+              ${s.status === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan'}
+            </button>
+            <button onclick="resetSiswaPassword('${s.nis}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Reset Sandi</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openSiswaModal(nis = null) {
+      document.getElementById('form-siswa-orig-nis').value = nis || '';
+      if (nis) {
+        const s = appState.students.find(st => st.nis === nis);
+        document.getElementById('modal-siswa-heading').textContent = 'Edit Data Siswa';
+        document.getElementById('form-siswa-nis').value = s.nis;
+        document.getElementById('form-siswa-nama').value = s.nama;
+        document.getElementById('form-siswa-kelas').value = s.kelas;
+        document.getElementById('form-siswa-status').value = s.status;
+      } else {
+        document.getElementById('modal-siswa-heading').textContent = 'Tambah Akun Siswa Baru';
+        document.getElementById('form-siswa-nis').value = '';
+        document.getElementById('form-siswa-nama').value = '';
+        document.getElementById('form-siswa-kelas').value = 'XI IPA 1';
+        document.getElementById('form-siswa-status').value = 'Aktif';
+      }
+      openModal('modal-siswa-form');
+    }
+
+    function saveSiswaForm(e) {
+      e.preventDefault();
+      const origNis = document.getElementById('form-siswa-orig-nis').value;
+      const nis = document.getElementById('form-siswa-nis').value.trim();
+      const nama = document.getElementById('form-siswa-nama').value.trim();
+      const kelas = document.getElementById('form-siswa-kelas').value.trim();
+      const status = document.getElementById('form-siswa-status').value;
+
+      if (origNis) {
+        const idx = appState.students.findIndex(s => s.nis === origNis);
+        if (idx !== -1) {
+          appState.students[idx] = { ...appState.students[idx], nis, nama, kelas, status };
+        }
+        showToast('Data siswa berhasil diperbarui.', 'success');
+      } else {
+        appState.students.push({ nis, nama, kelas, status, password: '123' });
+        showToast(`Akun siswa ${nama} berhasil ditambahkan (Sandi default: 123).`, 'success');
+      }
+
+      saveState();
+      closeModal('modal-siswa-form');
+      renderAdminSiswaTable();
+    }
+
+    function toggleSiswaStatus(nis) {
+      const s = appState.students.find(st => st.nis === nis);
+      if (!s) return;
+      s.status = s.status === 'Aktif' ? 'Nonaktif' : 'Aktif';
+      saveState();
+      renderAdminSiswaTable();
+      showToast(`Status akun ${s.nama} diubah menjadi ${s.status}.`, 'info');
+    }
+
+    function resetSiswaPassword(nis) {
+      const s = appState.students.find(st => st.nis === nis);
+      if (!s) return;
+      s.password = '123';
+      saveState();
+      showToast(`Kata sandi ${s.nama} telah direset ke default ("123").`, 'success');
+    }
+
+    // Modal Helpers
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+  </script>
+</body>
+</html>
